@@ -5611,30 +5611,21 @@ else {
     printw "'clubs' table found...\n";
 }
 
-# MYCALL
+# log table
+unless (&tableexists('yfklogtbl')) {
+    open LOGTBL, "$prefix/share/yfklog/db_log.sqlite";
+    my @logtbl= <LOGTBL>;
+    close LOGTBL;
 
-# XXX TODO check if yfklogtbl exists, or create
-printw "Log table $mycall found...\n";
-
-# Get a list of all logs....
+    $dbh->do("@logtbl") or die "Couldn't create yfklogtbl table from db_clubs.sqlite";
+    printw "Created 'yfklogtbl' table from db_log.sqlite\n";
+}
+else {
+    printw "'yfklogtbl' table found...\n";
+}
 
 my @logs;
-
-my $showtables = "SHOW TABLES;";
-
-if ($db eq 'sqlite') {
-    $showtables = "select name from sqlite_master where type='table';";
-}
-
-my $gl = $dbh->prepare($showtables);
-$gl->execute();
-
 my $l;
-while($l = $gl->fetchrow_array()) {
-    if ($l =~ /log_/) {
-            push @logs, $l;
-    }
-}
 
 # XXX
 printw "Press any key to continue.\n";
