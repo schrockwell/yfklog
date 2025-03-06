@@ -2130,7 +2130,7 @@ sub choseqso {
     my $by = " `NR` DESC ";
 
     if ($logsort eq 'C') {
-        $by = " `DATE` DESC, `T_ON` DESC ";
+        $by = " `DATE` DESC, `T_ON` DESC, `NR` DESC ";
     }
 
     # set active (highlighted) line according to screen layout
